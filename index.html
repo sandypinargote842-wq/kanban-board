@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kanban Board</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Kanban Board</h1>
+  <div class="controls">
+    <input type="search" id="searchInput" placeholder="Search cards...">
+    <button id="addCardBtn" class="btn-primary">+ Add Card</button>
+  </div>
+</header>
+
+<div id="cardForm" class="modal hidden">
+  <div class="modal-content">
+    <h2 id="formTitle">New Card</h2>
+    <label>Title
+      <input type="text" id="cardTitle" placeholder="Card title" required>
+    </label>
+    <label>Description
+      <textarea id="cardDesc" rows="3" placeholder="Optional details..."></textarea>
+    </label>
+    <div class="form-row">
+      <label>Priority
+        <select id="cardPriority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </label>
+      <label>Due date
+        <input type="date" id="cardDue">
+      </label>
+    </div>
+    <label>Column
+      <select id="cardColumn">
+        <option value="todo">To Do</option>
+        <option value="doing">In Progress</option>
+        <option value="done">Done</option>
+      </select>
+    </label>
+    <div class="modal-actions">
+      <button id="saveCardBtn" class="btn-primary">Save</button>
+      <button id="cancelCardBtn" class="btn-secondary">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<main class="board">
+  <section class="column" data-column="todo">
+    <div class="column-header"><h2>To Do</h2><span class="count" id="count-todo">0</span></div>
+    <div class="cards" id="cards-todo"></div>
+  </section>
+  <section class="column" data-column="doing">
+    <div class="column-header"><h2>In Progress</h2><span class="count" id="count-doing">0</span></div>
+    <div class="cards" id="cards-doing"></div>
+  </section>
+  <section class="column" data-column="done">
+    <div class="column-header"><h2>Done</h2><span class="count" id="count-done">0</span></div>
+    <div class="cards" id="cards-done"></div>
+  </section>
+</main>
+
+<p class="hint">Tip: drag a card between columns to move it. Everything is saved in your browser (localStorage).</p>
+
+<script src="app.js"></script>
+</body>
+</html>
